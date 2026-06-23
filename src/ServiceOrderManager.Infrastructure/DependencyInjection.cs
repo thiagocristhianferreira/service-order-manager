@@ -23,7 +23,10 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não configurada.");
 
         services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(connectionString));
+            options.UseNpgsql(connectionString, npgsql =>
+                // o banco pode demorar a ficar pronto (ex.: subindo via docker),
+                // então deixo o EF tentar reconectar algumas vezes antes de falhar
+                npgsql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null)));
 
         // o AppDbContext é a nossa unidade de trabalho
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());

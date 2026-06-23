@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: som-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: service_order_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # só libera a API quando o postgres realmente aceitar conexão
+      test: ["CMD-SHELL", "pg_isready -U postgres -d service_order_manager"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: som-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # dentro da rede do compose o host do banco é "db" (nome do serviço)
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=service_order_manager;Username=postgres;Password=postgres"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:

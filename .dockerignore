@@ -1,0 +1,19 @@
+# Artefatos de build
+**/bin/
+**/obj/
+**/out/
+
+# IDE / editores
+.vs/
+.vscode/
+.idea/
+*.user
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docs e afins
+**/*.md
+docker-compose*.yml
