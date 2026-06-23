@@ -1,0 +1,12 @@
+# Normaliza quebras de linha para evitar ruído entre Windows/Linux
+* text=auto
+
+*.cs        text diff=csharp
+*.csproj    text
+*.sln       text eol=crlf
+*.json      text
+*.md        text
+*.sh        text eol=lf
+*.yml       text
+*.yaml      text
+Dockerfile  text
