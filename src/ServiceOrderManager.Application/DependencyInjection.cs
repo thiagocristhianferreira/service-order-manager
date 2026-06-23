@@ -2,6 +2,7 @@ using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using ServiceOrderManager.Application.Features.Auth;
 using ServiceOrderManager.Application.Features.Customers;
+using ServiceOrderManager.Application.Features.ServiceOrders;
 
 namespace ServiceOrderManager.Application;
 
@@ -17,6 +18,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ICustomerService, CustomerService>();
+        services.AddScoped<IServiceOrderService, ServiceOrderService>();
 
         return services;
     }
